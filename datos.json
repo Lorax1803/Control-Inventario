@@ -1,0 +1,1844 @@
+{
+  "tecnicos": [
+    {
+      "id": "288b6e79",
+      "nombre": "Daniel Castellanos",
+      "herramientas": [
+        {
+          "nombre": "Pinza larga Stanley",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "Falta",
+          "ultima_revision": "2026-12-10"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Historico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgBVtx4FqaQ_TpEZYYLmAxdgASPU5dqv8x7prboJJJvo1Yo?e=MRxfoA"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgB7KxTbzBlyRbcvo6im3f6VAXsP6lp1a1J33tuv1olYfhM?e=HYdhhc"
+        }
+      ]
+    },
+    {
+      "id": "75633b13",
+      "nombre": "Cristopher T11",
+      "herramientas": [
+        {
+          "nombre": "BOQUILLA MAP DUAL",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE DE SERVICIO DE REFRIGERACIÓN",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CHISPERO MANUAL",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "MANOMETROS DE REFRIGERACION UNIWELD",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Mangueras Dañadas",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES COMBINADAS 9PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DESARMADORES TAXCTIC 10PZ",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES MM",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES PULG",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CANGREJO AJUSTABLE 12\" STANLEY",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "Daniel Castellanos",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CANGREJO AJUSTABLE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CHALECO DE SEGURIDAD TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CASCO BLANCO TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA MULTIUSOS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA TUBO GRANDE TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA TUBO PEQUEÑO TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VICE GRIP 10\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESTORNILLADOR MULTIUSOS STANLEY",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "NIVEL TACTIX PEQUEÑO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 10\" TIPO PERICO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CUCHILLA RONIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "MOCHILA DE HERRAMIENTA TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESTORNILLADORES DE PRESICIÓN",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DOBLADORA DE TUBO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "BROCHA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "TERMOMETRO ATKINS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "TENAZA PINCH SMARTELECTRIC",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA TUBO 1/8 - 5/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgAIyU9UgOMETLtzbg3Rj2J1AaGpwFvOu8jvsQ2XO-sDVIc?e=a2Dvyc"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgAIyU9UgOMETLtzbg3Rj2J1AaGpwFvOu8jvsQ2XO-sDVIc?e=a2Dvyc"
+        }
+      ]
+    },
+    {
+      "id": "253b15fa",
+      "nombre": "Dimas T9",
+      "herramientas": [
+        {
+          "nombre": "MOCIHLA PARA HERRAMIENTAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CUTTER WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 12\" WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "SET DESTORNILLADOR 6PZ. WORKPRO",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 8\" STANLEY",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO 6PZ DESARMADORES DE PRESICION",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA LARGA 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA DE CORTE 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO LLAVES COMBINADAS 9PZ TRUPPER",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO LLAVES ALLEN STANLEY METRICAS",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "Caso Especial",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO LLAVES ALLEN STANLEY INGLESAS",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "Caso Especial",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LIMA METAL TRIANGULAR 8\" WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 7/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VISE GRIP",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "METRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO KLEIN TOOLS CL120",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ENCENDEDOR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "BROCHA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgAWUWS3_yziT4tLn25Nevp0ARghT1VS1YWlA1ilU3Rpb7g?e=tm75ND"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgDnhR2jpQ_cRIxBSNiREyrBAdZ7ighI0Dg4EGgH2pjwbQs?e=BdSI3k"
+        }
+      ]
+    },
+    {
+      "id": "6fb857f6",
+      "nombre": "Emerson T13",
+      "herramientas": [
+        {
+          "nombre": "MOCIHLA PARA HERRAMIENTAS TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 14\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "NAVAJA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR PLANO 1/4, 3/16X4, 3/16X6",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR PHILIPS 1/4X4, 2X4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR PLANO Y PHILIPS DE BORNERA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVES ALLEN MM STANLEY",
+          "estado": "Incompleto",
+          "responsable": "ATG",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVES ALLEN PULG STANLEY",
+          "estado": "Incompleto",
+          "responsable": "ATG",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA LARGA 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA ALAMBRE 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LIMA TRIANGULAR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CINTA METRICA 5M STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 7/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE DESARMADORES 6PZ STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VICE GRIP 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO KLEIN TOOLS CL320",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES COPACORONA 9PZ MM",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES COPACORONA 9PZ PULG",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "BROCHA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LENTES TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgA4MKdXIkZjQaLjbrG1fTdWAaCGepkeZyq4tnOd_gECC10?e=7TwO3V"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCPQrItBFytSaKbF6bBGj3MARb-ZF3P0BDfjJ7jPgQcjv4?e=fe5sHT"
+        }
+      ]
+    },
+    {
+      "id": "57964e00",
+      "nombre": "Jerardino T8",
+      "herramientas": [
+        {
+          "nombre": "MOCHILA DE HERRAMIENTAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CUTTER WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 12\" WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "SET DE DESARMADORES WORKPRO 6PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DESARMADORES DE PESISIÓN STANLEY",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "Caso Especial",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA LARGA 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA DE CORTE 6\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE 9 LLAVES COMBINADAS TRUPPER",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES ALLEN METRICAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES ALLEN INGLESAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 7/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LIMA METAL TRIANGULAR 8\" WORKPRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO EXTOL",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CASCO BLANCO TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA MULTIUSOS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA TUBO GRANDE TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA TUBO PEQUEÑO TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ABOCINADOR PARA TUBO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VICE GRIP 10\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESTORNILLADOR MULTIUSOS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "NIVEL TACTIX PEQUEÑO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 10\" TIPO PERICO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 14\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CUCHILLA RONIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "MOCHILA DE HERRAMIENTA TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESTORNILLADORES DE PRESICIÓN",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE RACH PRETUL",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgA3iLh59SQ4Qbln1PpL6rW4Ab2tdkrq23lihFwdzrbc97Y?e=TkaeiH"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCCG5M7y1P1T59mg3a6EWvfATTuUyANBDcOIpHQ-ybtCL8?e=rbvefb"
+        }
+      ]
+    },
+    {
+      "id": "08910c52",
+      "nombre": "Eliseo T4",
+      "herramientas": [
+        {
+          "nombre": "MOCIHLA PARA HERRAMIENTAS TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE RACH STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE STANLEY 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA CABLE STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE PUNTAS VARIABLES",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE DESARMADORES DE PRECISIÓN STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR MULTIPUNTAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "NAVAJA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO MILWAUKEE",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Puntas y Gancho Dañado",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ENCENDEDOR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CEPILLOS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "BROCHA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE BORNERAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE TUBO 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA NO.8 STANLEY",
+          "estado": "En mal estado",
+          "responsable": "Técnico",
+          "comentario": "Caso Especial",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4 TIPO RACH",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR PLANO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VAROMETRO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE STANLEY 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE 1/2 STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE 7/16 STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE STANLEY 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE STILSON STANLEY 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCsIPzZA6gDQKVZHid-tp56AaKzuMYFehAr5eDzPDfexu8?e=Sd4lNj"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgDVEAZIdRZJQ5nwo0fx3RjJAbr2VYSyNiiH3nbu3NNRk-o?e=Sisxpq"
+        }
+      ]
+    },
+    {
+      "id": "02380ef5",
+      "nombre": "Alberto T1",
+      "herramientas": [
+        {
+          "nombre": "MOCHILA DE HERRAMIENTA STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO KLEIN TOOLS CL700",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Solo Puntas Dañadas",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "TERMOMETRO ATKINS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "SONDA DE TEMPERATURA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgAf-ona-5TlRaRm2PmsaWu0AdspWTppWfoXzcXOkjz2UOo?e=qObKGV"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCeRb8J4QRHQJxnH_qXiRvfAQA-FMvR4eT9v0FgsbxhANY?e=Q9EPOK"
+        }
+      ]
+    },
+    {
+      "id": "33cbbd8a",
+      "nombre": "Miguel T14",
+      "herramientas": [
+        {
+          "nombre": "MOCHILA DE HERRAMIENTA TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA LARGA STANLEY 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA ALAMBRE STANLEY 6\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE 7\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADORES DE PRESICION STANLY 6PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PICO DE LORO 12\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 12\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES MM",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES PULG",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CINTA METRICA STANLEY 5M",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE DESARMADORES STANLEY 6PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO KLEIN TOOLS CL120",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CUCHILLA STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE STILSON 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE STILSON 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LIMA TRIANGULAR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LENTES MILWAKEEE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR MULTIPUNTAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CHALECO REFLECTIVO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ESPATULA PARA PINTOR 7 USOS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "EXTENCION FLEXIBLE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VAIS GRIP 10\"",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Necesita Cambio",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 7/16 TRUPPER",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 6MM STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Historico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgA-hzuJW_3lQrN3yG0dbPAvAdLHESnSUxlQUf3qdukQu8g?e=nvw6e3"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgDZnbX7_VUTS6enH7tPlz7AAb7cq-_Z4qcxWFmJbCSYZ7M?e=dCph3a"
+        }
+      ]
+    },
+    {
+      "id": "b3696242",
+      "nombre": "Raul T12",
+      "herramientas": [
+        {
+          "nombre": "MOCIHLA PARA HERRAMIENTAS TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE DE TUBO DE 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE DE TUBO DE 08\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABEL DE 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LLAVE AJUSTABEL DE 6\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE DESTORNILLDORES STANLEY 6 PIEZAS STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "VISE GIP 10\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "NIVEL DE ALUMINIO TRUPER",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PICO DE LORO 12\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "ALICATE DE 8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTA ALMBRE DE 7 STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "PINZA LARGA DE 8 STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO 14 LLAVES COLA CORONA STANLEY DE 3/8 A 1 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES ALLEN MM 9 PIEZAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES ALLEN ING 12 PIEZAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LIMA DE METAL TRIANGULAR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADOR MLTIUSOS CON RACHET 10 PUNTAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTATUBO DE GRANDE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CORTATUBO PEQUEÑO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "MANOMETRO DE REFRIGERACION",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "REMACHADORA STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CHISPERO MANUAL",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "DESARMADORES DE PRESICIÓN STANLEY 6 PIEZAS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CHALECO REFLECTIVO TACTIK",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LENTES DE PROTECCION TACTIK",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "CASCO DE SEGURIDAD BLANCO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "AMPERIMETRO TRUPPER",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Necesita cambio",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "EXTENSION FLESIBLE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        },
+        {
+          "nombre": "BOQUILLA MAP DOBLE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-27"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgBgZJL7O11bQa7-6Ihq_kxhAYod07EOsaUTrARVnFeC__U?e=w9oKpq"
+        },
+        {
+          "titulo": "Imagénes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCWKhUU89C8R625gf7UXf0EAVqpjAgmK3vKkS7OdQx8pyw?e=AeJF3e"
+        }
+      ]
+    },
+    {
+      "id": "6fc5d023",
+      "nombre": "Cristian T15",
+      "herramientas": [
+        {
+          "nombre": "MOCHILA DE HERRAMIENTA TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "PINZA LARGA STANLEY 8\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "CORTA ALAMBRE STANLEY 6\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "de comentarios a largo",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "ALICATE 8\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "DESARMADORES DE PRESICION STANLY 6PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "PICO DE LORO 12\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LLAVE AJUSTABLE 12\" STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES MM",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "JUEGO DE LLAVES PULG",
+          "estado": "Incompleto",
+          "responsable": "Técnico",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "CINTA METRICA STANLEY 5M",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "JUEGO DE DESARMADORES STANLEY 6PZ",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "AMPERIMETRO KLEIN TOOLS CL120",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "CUCHILLA STANLEY",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 5/16",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 3/8",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "DESARMADOR DE COPA 1/4",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LLAVE STILSON 12\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LLAVE STILSON 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LIMA TRIANGULAR",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LENTES MILWAKEEE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "DESARMADOR MULTIPUNTAS STANLEY",
+          "estado": "En mal estado",
+          "responsable": "ATG",
+          "comentario": "Punta castigadera dañada",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "CHALECO REFLECTIVO",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "ESPATULA PARA PINTOR 7 USOS",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "EXTENCION FLEXIBLE",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "VAIS GRIP 10\"",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LAMPARA DE CABEZA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "BROCHA",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        },
+        {
+          "nombre": "LENTES TACTIX",
+          "estado": "Completo",
+          "responsable": "",
+          "comentario": "",
+          "ultima_revision": "2026-10-31"
+        }
+      ],
+      "onedrive_links": [
+        {
+          "titulo": "Histórico",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCEVJwEWmTpT4LN8oMByM1tARkLI23VqAdNk7ID08-LwnU?e=QlWvud"
+        },
+        {
+          "titulo": "Imágenes Her",
+          "url": "https://grupomantia-my.sharepoint.com/:f:/p/gerenteoperaciones/IgCX-zOOKogTQL_3QF8mFBgLAfZ91l9mpiqZ6NDDtzGxSeo?e=Y5HGDY"
+        }
+      ]
+    }
+  ]
+}
