@@ -6,30 +6,255 @@
 <title>Control de herramientas</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --base:#2F3A45; --fondo:#E9ECEF; --panel:#FFFFFF; --linea:#CDD3D9; --acento:#F2B705; --tenue:#6B7680;
-          --ok:#2E7D4F; --medio:#C77700; --mal:#B3261E; --resp:#2B5C8A; }
+  :root {
+    --base:#2F3A45;
+    --fondo:#E9ECEF;
+    --panel:#FFFFFF;
+    --panel-alt:#F5F6F7;
+    --panel-sutil:#FAFBFB;
+    --linea:#CDD3D9;
+    --acento:#F2B705;
+    --tenue:#6B7680;
+    --ok:#2E7D4F;
+    --medio:#C77700;
+    --mal:#B3261E;
+    --resp:#2B5C8A;
+    --falta-bg:#FDECEA;
+    --hover-item:#FFF4CC;
+    --sombra-panel:0 16px 36px rgba(47, 58, 69, 0.28);
+    --sombra-login:0 14px 32px rgba(47, 58, 69, 0.14);
+  }
+
+  html[data-tema="oscuro"] {
+    --base:#131920;
+    --fondo:#0E1318;
+    --panel:#182028;
+    --panel-alt:#1E2832;
+    --panel-sutil:#151C23;
+    --linea:#2E3B47;
+    --acento:#F2B705;
+    --tenue:#9AA6B2;
+    --ok:#36945E;
+    --medio:#D8890D;
+    --mal:#D63B32;
+    --resp:#4A86BE;
+    --falta-bg:rgba(214, 59, 50, 0.18);
+    --hover-item:rgba(242, 183, 5, 0.16);
+    --sombra-panel:0 18px 40px rgba(0, 0, 0, 0.55);
+    --sombra-login:0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
-  body { margin:0; font-family:"Barlow", system-ui, sans-serif; background:var(--fondo); color:var(--base); }
-  header { background:var(--base); color:#fff; padding:18px 24px 0; border-bottom:6px solid var(--acento); }
-  .encabezado-top { display:flex; align-items:center; gap:14px; }
-  .logo-header { height:46px; width:auto; background:#fff; padding:4px 8px; border-radius:4px; display:block; }
-  header h1 { margin:0; font-size:1.5rem; font-weight:700; }
+  body {
+    margin:0;
+    font-family:"Barlow", system-ui, sans-serif;
+    background:var(--fondo);
+    color:var(--base);
+    transition:background-color .2s ease, color .2s ease;
+  }
+  html[data-tema="oscuro"] body { color:#E8EEF3; }
+
+  header {
+    background:var(--base);
+    color:#fff;
+    padding:18px 24px 0;
+    border-bottom:6px solid var(--acento);
+  }
+  .encabezado-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .encabezado-marca {
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .encabezado-acciones {
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-header {
+    height:46px;
+    width:auto;
+    background:#fff;
+    padding:4px 8px;
+    border-radius:4px;
+    display:block;
+  }
+  header h1 { margin:0; font-size:1.5rem; font-weight:700; color:#fff; }
+
+  .btn-tema {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:40px;
+    padding:0;
+    border-radius:50%;
+    background:rgba(255, 255, 255, 0.12);
+    color:#fff;
+    border:1px solid rgba(255, 255, 255, 0.28);
+    font-size:1.15rem;
+    line-height:1;
+    cursor:pointer;
+  }
+  .btn-tema:hover {
+    background:rgba(242, 183, 5, 0.22);
+    border-color:var(--acento);
+  }
+  .btn-tema-flotante {
+    position:fixed;
+    top:16px;
+    right:16px;
+    z-index:80;
+    background:var(--panel);
+    color:var(--base);
+    border:1px solid var(--linea);
+    box-shadow:0 6px 18px rgba(0, 0, 0, 0.16);
+  }
+  html[data-tema="oscuro"] .btn-tema-flotante {
+    color:#F2B705;
+  }
+
+  .btn-salir {
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255, 255, 255, 0.35);
+    padding:7px 13px;
+    font-size:.88rem;
+    font-weight:600;
+  }
+  .btn-salir:hover { background:rgba(255, 255, 255, 0.12); }
+
   nav { display:flex; gap:4px; margin-top:12px; flex-wrap:wrap; }
-  nav button { background:transparent; color:#fff; border-radius:4px 4px 0 0; padding:8px 18px; }
-  nav button[aria-selected="true"] { background:var(--acento); color:var(--base); }
+  nav button {
+    background:transparent;
+    color:#fff;
+    border-radius:4px 4px 0 0;
+    padding:8px 18px;
+  }
+  nav button[aria-selected="true"] {
+    background:var(--acento);
+    color:#2F3A45;
+  }
+
+  /* Login */
+  .login-pantalla {
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    background:var(--fondo);
+  }
+  .login-tarjeta {
+    width:100%;
+    max-width:400px;
+    background:var(--panel);
+    border:1px solid var(--linea);
+    border-top:6px solid var(--acento);
+    border-radius:4px;
+    padding:28px 24px;
+    box-shadow:var(--sombra-login);
+  }
+  .login-cabecera {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .login-logo {
+    height:54px;
+    width:auto;
+    background:#fff;
+    padding:6px 10px;
+    border:1px solid var(--linea);
+    border-radius:4px;
+    display:block;
+  }
+  .login-cabecera h1 {
+    margin:0;
+    font-size:1.35rem;
+    font-weight:700;
+  }
+  .login-subtitulo {
+    margin:0;
+    font-size:.92rem;
+    color:var(--tenue);
+  }
+  .login-form {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .login-campo {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    font-weight:600;
+    font-size:.95rem;
+  }
+  .login-error {
+    color:var(--mal);
+    font-size:.9rem;
+    font-weight:600;
+    min-height:20px;
+  }
+  .login-boton {
+    width:100%;
+    padding:12px 18px;
+    margin-top:4px;
+  }
+
   main { max-width:1060px; margin:24px auto; padding:0 16px; }
-  .controles { display:flex; gap:16px; flex-wrap:wrap; background:var(--panel); padding:16px; border:1px solid var(--linea); }
+  .controles {
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    background:var(--panel);
+    padding:16px;
+    border:1px solid var(--linea);
+    border-radius:4px;
+  }
   .controles label { display:flex; flex-direction:column; gap:6px; font-weight:600; flex:1 1 220px; }
-  select, input { font:inherit; padding:10px; border:1px solid var(--linea); border-radius:4px; }
+  select, input {
+    font:inherit;
+    padding:10px;
+    border:1px solid var(--linea);
+    border-radius:4px;
+    background:var(--panel);
+    color:inherit;
+  }
   input.comentario-input { width:100%; min-width:170px; padding:8px 10px; }
-  .tabla-wrap { overflow-x:auto; margin-top:16px; background:var(--panel); border:1px solid var(--linea); }
+  .tabla-wrap {
+    overflow-x:auto;
+    margin-top:16px;
+    background:var(--panel);
+    border:1px solid var(--linea);
+    border-radius:4px;
+  }
   table { width:100%; border-collapse:collapse; }
   th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--linea); vertical-align:middle; }
-  th { background:#F5F6F7; font-weight:600; }
-  tr.falta { background:#FDECEA; }
+  th { background:var(--panel-alt); font-weight:600; }
+  tr.falta { background:var(--falta-bg); }
   .grupo { display:flex; gap:6px; flex-wrap:wrap; }
-  .op { border:1px solid var(--linea); border-radius:4px; padding:6px 10px; cursor:pointer; user-select:none; white-space:nowrap; }
+  .op {
+    position:relative;
+    border:1px solid var(--linea);
+    border-radius:4px;
+    padding:6px 10px;
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+    background:var(--panel-sutil);
+  }
   .op input { position:absolute; opacity:0; }
   .op:has(input:focus-visible) { outline:2px solid var(--resp); outline-offset:2px; }
   .op:has(input:checked) { color:#fff; border-color:transparent; }
@@ -38,16 +263,29 @@
   .op.En-mal-estado:has(input:checked) { background:var(--mal); }
   .op.resp:has(input:checked) { background:var(--resp); }
   .pie { display:flex; justify-content:flex-end; gap:12px; margin-top:16px; flex-wrap:wrap; }
-  button { font:inherit; font-weight:700; background:var(--acento); color:var(--base); border:0; padding:12px 22px; border-radius:4px; cursor:pointer; }
+  button {
+    font:inherit;
+    font-weight:700;
+    background:var(--acento);
+    color:#2F3A45;
+    border:0;
+    padding:12px 22px;
+    border-radius:4px;
+    cursor:pointer;
+  }
   button:disabled { opacity:.6; cursor:not-allowed; }
-  .btn-sec { background:var(--panel); color:var(--base); border:1px solid var(--linea); }
+  .btn-sec {
+    background:var(--panel);
+    color:inherit;
+    border:1px solid var(--linea);
+  }
   .btn-si { background:var(--ok); color:#fff; padding:9px 18px; }
   .aviso { color:var(--mal); font-weight:600; margin-right:auto; align-self:center; }
   .estado-ok { color:var(--ok); font-weight:600; margin-right:auto; align-self:center; }
   .vacio { color:var(--tenue); }
 
   /* Inventario y Sobrepestaña del Perfil del Técnico */
-  .tarjeta { background:var(--panel); border:1px solid var(--linea); padding:20px; }
+  .tarjeta { background:var(--panel); border:1px solid var(--linea); border-radius:4px; padding:20px; }
   .tarjeta h2 { margin:0 0 14px; font-size:1.2rem; }
   .agregar { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
   .agregar input { flex:1; min-width:200px; }
@@ -55,8 +293,16 @@
   ul.lista { list-style:none; margin:0; padding:0; }
   ul.lista li { display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--linea); flex-wrap:wrap; }
   ul.lista li:last-child { border-bottom:0; }
-  .nombre-item { flex:1; text-align:left; background:none; color:inherit; padding:8px; font-weight:600; min-width:160px; }
-  .nombre-item:hover { background:#FFF4CC; }
+  .nombre-item {
+    flex:1;
+    text-align:left;
+    background:none;
+    color:inherit;
+    padding:8px;
+    font-weight:600;
+    min-width:160px;
+  }
+  .nombre-item:hover { background:var(--hover-item); }
   .conteo { color:var(--tenue); font-size:.9rem; }
   .enlaces-fila { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .btn-onedrive {
@@ -65,12 +311,24 @@
     padding:6px 11px; border-radius:4px; font-size:.88rem; font-weight:600;
   }
   .btn-onedrive:hover { opacity:.9; }
-  .btn-editar { background:transparent; color:var(--resp); border:1px solid var(--resp); padding:6px 12px; font-weight:600; }
-  .btn-quitar { background:transparent; color:var(--mal); border:1px solid var(--mal); padding:6px 12px; font-weight:600; }
+  .btn-editar {
+    background:transparent;
+    color:var(--resp);
+    border:1px solid var(--resp);
+    padding:6px 12px;
+    font-weight:600;
+  }
+  .btn-quitar {
+    background:transparent;
+    color:var(--mal);
+    border:1px solid var(--mal);
+    padding:6px 12px;
+    font-weight:600;
+  }
 
   .sobrepestana-fondo {
     position:fixed; inset:0; z-index:50;
-    background:rgba(47, 58, 69, 0.45);
+    background:rgba(15, 23, 42, 0.55);
     backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
     display:flex; align-items:center; justify-content:center;
     padding:20px 16px; overflow-y:auto;
@@ -80,22 +338,38 @@
     width:100%; max-width:760px; max-height:88vh; overflow-y:auto;
     background:var(--panel); border:1px solid var(--linea);
     border-top:5px solid var(--acento); border-radius:4px;
-    padding:20px; box-shadow:0 16px 36px rgba(47, 58, 69, 0.28);
+    padding:20px; box-shadow:var(--sombra-panel);
   }
   .sobrepestana-confirmacion { max-width:460px; }
   .confirmacion-texto { margin:0 0 10px; font-size:1rem; line-height:1.45; }
-  .confirmacion-detalle { background:#F5F6F7; border:1px solid var(--linea); border-radius:4px; padding:10px 12px; margin-bottom:16px; font-size:.92rem; }
+  .confirmacion-detalle {
+    background:var(--panel-alt);
+    border:1px solid var(--linea);
+    border-radius:4px;
+    padding:10px 12px;
+    margin-bottom:16px;
+    font-size:.92rem;
+  }
   .confirmacion-acciones { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
 
-  .perfil-barra-top { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--linea); }
-  .perfil-etiqueta { font-size:.85rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--tenue); }
-  .perfil-cabecera { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--linea); }
+  .perfil-barra-top {
+    display:flex; justify-content:space-between; align-items:center; gap:10px;
+    padding-bottom:10px; margin-bottom:14px; border-bottom:1px solid var(--linea);
+  }
+  .perfil-etiqueta {
+    font-size:.85rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:.04em; color:var(--tenue);
+  }
+  .perfil-cabecera {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; flex-wrap:wrap; padding-bottom:14px; border-bottom:1px solid var(--linea);
+  }
   .perfil-nombre-grupo { display:flex; align-items:center; gap:10px; flex-wrap:wrap; flex:1; }
   .perfil-nombre-grupo h2 { margin:0; font-size:1.35rem; }
   .perfil-enlaces-vista { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:10px; }
 
   .editor-perfil-box {
-    margin-top:12px; padding:14px; background:#F5F6F7;
+    margin-top:12px; padding:14px; background:var(--panel-alt);
     border:1px solid var(--linea); border-radius:4px;
   }
   .editor-perfil-box h4 { margin:0 0 8px; font-size:.98rem; }
@@ -104,184 +378,249 @@
   .fila-link-editor { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
   .fila-link-editor input.link-titulo { flex:0 1 170px; min-width:130px; padding:8px 10px; }
   .fila-link-editor input.link-url { flex:1; min-width:200px; padding:8px 10px; }
-  .acciones-perfil-edit { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--linea); }
+  .acciones-perfil-edit {
+    display:flex; justify-content:space-between; align-items:center;
+    gap:10px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--linea);
+  }
   .acciones-perfil-izq { display:flex; gap:8px; flex-wrap:wrap; }
 
-  .subtitulo-seccion { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:18px 0 10px; }
+  .subtitulo-seccion {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:10px; flex-wrap:wrap; margin:18px 0 10px;
+  }
   .subtitulo-seccion h3 { margin:0; font-size:1.1rem; }
 
   .herr-fila { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
   .herr-info { display:flex; flex-direction:column; gap:3px; min-width:180px; flex:1; }
   .herr-meta { font-size:.86rem; color:var(--tenue); }
-  .herr-comentario { font-size:.88rem; color:var(--base); margin-top:2px; }
+  .herr-comentario { font-size:.88rem; margin-top:2px; }
   .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:.82rem; font-weight:600; color:#fff; }
   .badge.Completo { background:var(--ok); }
   .badge.Incompleto { background:var(--medio); }
   .badge.En-mal-estado { background:var(--mal); }
   .badge.Sin-estado { background:var(--tenue); }
   .herr-acciones { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .editor-estado { width:100%; display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding-top:8px; margin-top:6px; border-top:1px dashed var(--linea); }
+  .editor-estado {
+    width:100%; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    padding-top:8px; margin-top:6px; border-top:1px dashed var(--linea);
+  }
   .editor-estado select { padding:6px 8px; }
   .editor-estado input.editor-comentario { flex:1; min-width:180px; padding:6px 8px; }
 
   /* Reposiciones */
-  .reposiciones-cabecera { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .reposiciones-cabecera {
+    display:flex; justify-content:space-between; align-items:center;
+    gap:12px; flex-wrap:wrap; margin-bottom:14px;
+  }
   .reposiciones-cabecera-izq { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
   .reposiciones-cabecera h2 { margin:0; font-size:1.2rem; }
   .btn-excel { padding:9px 16px; font-size:.92rem; }
   .reposiciones-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
   @media (max-width:780px) { .reposiciones-grid { grid-template-columns:1fr; } }
-  .reposiciones-col { background:var(--panel); border:1px solid var(--linea); padding:16px; }
-  .reposiciones-col h3 { margin:0 0 12px; font-size:1.05rem; padding-bottom:8px; border-bottom:2px solid var(--linea); display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .reposiciones-col { background:var(--panel); border:1px solid var(--linea); border-radius:4px; padding:16px; }
+  .reposiciones-col h3 {
+    margin:0 0 12px; font-size:1.05rem; padding-bottom:8px;
+    border-bottom:2px solid var(--linea); display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
   .reposiciones-col.col-tecnico h3 { border-bottom-color:var(--resp); }
   .reposiciones-col.col-atg h3 { border-bottom-color:var(--acento); }
   .repo-lista { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
-  .repo-item { border:1px solid var(--linea); border-radius:4px; padding:12px; background:#FAFBFB; }
+  .repo-item { border:1px solid var(--linea); border-radius:4px; padding:12px; background:var(--panel-sutil); }
   .repo-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
   .repo-herramienta { font-weight:700; font-size:1rem; margin-bottom:6px; }
   .btn-reponer { padding:6px 12px; font-size:.85rem; white-space:nowrap; }
-  .repo-responsable-grande { font-size:1.3rem; font-weight:700; line-height:1.2; color:var(--base); margin:4px 0; }
+  .repo-responsable-grande { font-size:1.3rem; font-weight:700; line-height:1.2; margin:4px 0; }
   .repo-pertenece { font-size:.9rem; font-weight:600; color:var(--resp); margin-top:4px; }
-  .repo-extra { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; font-size:.85rem; color:var(--tenue); }
-  .repo-comentario { width:100%; font-size:.88rem; color:var(--base); margin-top:4px; }
+  .repo-extra {
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin-top:8px; font-size:.85rem; color:var(--tenue);
+  }
+  .repo-comentario { width:100%; font-size:.88rem; margin-top:4px; }
 </style>
+<script>
+  (function () {
+    const guardado = localStorage.getItem("tema_inventario");
+    const tema = guardado === "oscuro" ? "oscuro" : "claro";
+    document.documentElement.setAttribute("data-tema", tema);
+  })();
+</script>
 </head>
 <body>
-<header>
-  <div class="encabezado-top">
-    <img src="{{ url_for('static', filename='logo_atg.png') }}" alt="Logo ATG" class="logo-header">
-    <h1>Control de herramientas</h1>
-  </div>
-  <nav>
-    <button type="button" data-vista="revision" aria-selected="true">Revisión</button>
-    <button type="button" data-vista="inventario" aria-selected="false">Inventario</button>
-    <button type="button" data-vista="reposiciones" aria-selected="false">Reposiciones</button>
-  </nav>
-</header>
-<main>
-  <!-- ===== Revisión ===== -->
-  <div id="vista-revision">
-    <div class="controles">
-      <label>Técnico <select id="tecnico"></select></label>
-      <label>Fecha <input type="date" id="fecha" value="{{ hoy }}"></label>
-    </div>
-    <section id="panel" hidden>
-      <div class="tabla-wrap">
-        <table>
-          <thead><tr><th>No.</th><th>Herramienta</th><th>Estado</th><th>Responsable</th><th>Comentario (opcional)</th></tr></thead>
-          <tbody id="cuerpo"></tbody>
-        </table>
-      </div>
-      <div class="pie">
-        <span id="aviso" class="aviso"></span>
-        <span id="confirmacion" class="estado-ok"></span>
-        <button type="button" id="guardar-checklist" class="btn-sec">Guardar checklist</button>
-        <button type="button" id="descargar">Descargar Word</button>
-      </div>
-    </section>
-  </div>
 
-  <!-- ===== Inventario ===== -->
-  <div id="vista-inventario" hidden>
-    <section class="tarjeta">
-      <h2>Técnicos</h2>
-      <form id="form-tecnico" class="agregar">
-        <input id="nuevo-tecnico" placeholder="Nombre del técnico" autocomplete="off">
-        <button>Agregar técnico</button>
+<!-- Botón de tema visible en la pantalla de login -->
+<button type="button" id="btn-tema-login" class="btn-tema btn-tema-flotante" aria-label="Cambiar a modo oscuro" title="Cambiar tema">🌙</button>
+
+<!-- ===== Pantalla de Login ===== -->
+<section id="pantalla-login" class="login-pantalla" {% if autenticado %}hidden{% endif %}>
+  <div class="login-tarjeta">
+    <div class="login-cabecera">
+      <img src="{{ url_for('static', filename='logo_atg.png') }}" alt="Logo ATG" class="login-logo">
+      <h1>Control de herramientas</h1>
+      <p class="login-subtitulo">Inicia sesión para continuar</p>
+    </div>
+
+    <form id="form-login" class="login-form">
+      <label class="login-campo">
+        Usuario
+        <input type="text" id="login-usuario" autocomplete="username" placeholder="Ingresa tu usuario" required>
+      </label>
+
+      <label class="login-campo">
+        Contraseña
+        <input type="password" id="login-contrasena" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+      </label>
+
+      <div id="login-error" class="login-error" role="alert"></div>
+      <button type="submit" id="btn-login" class="login-boton">Iniciar sesión</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Aplicación Principal ===== -->
+<div id="app-principal" {% if not autenticado %}hidden{% endif %}>
+  <header>
+    <div class="encabezado-top">
+      <div class="encabezado-marca">
+        <img src="{{ url_for('static', filename='logo_atg.png') }}" alt="Logo ATG" class="logo-header">
+        <h1>Control de herramientas</h1>
+      </div>
+      <div class="encabezado-acciones">
+        <button type="button" id="btn-tema-app" class="btn-tema" aria-label="Cambiar a modo oscuro" title="Cambiar tema">🌙</button>
+        <button type="button" id="btn-cerrar-sesion" class="btn-salir">Cerrar sesión</button>
+      </div>
+    </div>
+    <nav>
+      <button type="button" data-vista="revision" aria-selected="true">Revisión</button>
+      <button type="button" data-vista="inventario" aria-selected="false">Inventario</button>
+      <button type="button" data-vista="reposiciones" aria-selected="false">Reposiciones</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Revisión ===== -->
+    <div id="vista-revision">
+      <div class="controles">
+        <label>Técnico <select id="tecnico"></select></label>
+        <label>Fecha <input type="date" id="fecha" value="{{ hoy }}"></label>
+      </div>
+      <section id="panel" hidden>
+        <div class="tabla-wrap">
+          <table>
+            <thead><tr><th>No.</th><th>Herramienta</th><th>Estado</th><th>Responsable</th><th>Comentario (opcional)</th></tr></thead>
+            <tbody id="cuerpo"></tbody>
+          </table>
+        </div>
+        <div class="pie">
+          <span id="aviso" class="aviso"></span>
+          <span id="confirmacion" class="estado-ok"></span>
+          <button type="button" id="guardar-checklist" class="btn-sec">Guardar checklist</button>
+          <button type="button" id="descargar">Descargar Word</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Inventario ===== -->
+    <div id="vista-inventario" hidden>
+      <section class="tarjeta">
+        <h2>Técnicos</h2>
+        <form id="form-tecnico" class="agregar">
+          <input id="nuevo-tecnico" placeholder="Nombre del técnico" autocomplete="off">
+          <button>Agregar técnico</button>
+        </form>
+        <ul id="lista-tecnicos" class="lista"></ul>
+      </section>
+    </div>
+
+    <!-- ===== Reposiciones ===== -->
+    <div id="vista-reposiciones" hidden>
+      <div class="reposiciones-cabecera">
+        <div class="reposiciones-cabecera-izq">
+          <h2>Reposiciones (Incompleto y En mal estado)</h2>
+          <span id="resumen-reposiciones" class="conteo"></span>
+        </div>
+        <button type="button" id="descargar-excel" class="btn-excel">Descargar Excel</button>
+      </div>
+      <div class="reposiciones-grid">
+        <section class="reposiciones-col col-tecnico">
+          <h3><span>Responsable: Técnico</span><span id="conteo-repo-tecnico" class="conteo"></span></h3>
+          <ul id="lista-repo-tecnico" class="repo-lista"></ul>
+        </section>
+        <section class="reposiciones-col col-atg">
+          <h3><span>Responsable: ATG</span><span id="conteo-repo-atg" class="conteo"></span></h3>
+          <ul id="lista-repo-atg" class="repo-lista"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sobrepestaña: Perfil del técnico seleccionado -->
+  <div id="sobrepestana-perfil" class="sobrepestana-fondo" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-nombre-texto">
+    <div class="sobrepestana-panel" id="sobrepestana-caja">
+      <div class="perfil-barra-top">
+        <span class="perfil-etiqueta">Perfil del técnico</span>
+        <button type="button" id="btn-cerrar-sobrepestana" class="btn-sec" style="padding:6px 12px;">Cerrar</button>
+      </div>
+
+      <div class="perfil-cabecera">
+        <div class="perfil-nombre-grupo">
+          <h2 id="perfil-nombre-texto"></h2>
+          <button type="button" id="btn-toggle-editar-perfil" class="btn-editar">Editar perfil</button>
+        </div>
+      </div>
+
+      <div id="perfil-enlaces-vista" class="perfil-enlaces-vista"></div>
+
+      <form id="form-editar-perfil" class="editor-perfil-box" hidden>
+        <h4>Editar perfil del técnico</h4>
+        <div class="campo-perfil">
+          <label for="input-nombre-tecnico">Nombre del técnico</label>
+          <input id="input-nombre-tecnico" placeholder="Nombre del técnico" autocomplete="off">
+        </div>
+
+        <div class="campo-perfil">
+          <label>Botones de carpetas OneDrive</label>
+          <div id="lista-editor-enlaces"></div>
+          <div>
+            <button type="button" id="btn-agregar-enlace-od" class="btn-sec" style="padding:6px 12px;">+ Agregar botón OneDrive</button>
+          </div>
+        </div>
+
+        <div class="acciones-perfil-edit">
+          <div class="acciones-perfil-izq">
+            <button type="submit" style="padding:8px 16px;">Guardar perfil</button>
+            <button type="button" id="btn-cancelar-editar-perfil" class="btn-sec" style="padding:8px 14px;">Cancelar</button>
+          </div>
+          <button type="button" id="btn-eliminar-tecnico-perfil" class="btn-quitar">Eliminar técnico</button>
+        </div>
       </form>
-      <ul id="lista-tecnicos" class="lista"></ul>
-    </section>
+
+      <div class="subtitulo-seccion">
+        <h3>Listado de herramientas</h3>
+        <button type="button" id="btn-toggle-editar-listado" class="btn-sec" style="padding:7px 14px;">Editar listado</button>
+      </div>
+
+      <form id="form-herr" class="agregar" hidden>
+        <input id="nueva-herr" placeholder="Nombre de la herramienta" autocomplete="off">
+        <button>Agregar herramienta</button>
+      </form>
+
+      <ul id="lista-herr" class="lista"></ul>
+    </div>
   </div>
 
-  <!-- ===== Reposiciones ===== -->
-  <div id="vista-reposiciones" hidden>
-    <div class="reposiciones-cabecera">
-      <div class="reposiciones-cabecera-izq">
-        <h2>Reposiciones (Incompleto y En mal estado)</h2>
-        <span id="resumen-reposiciones" class="conteo"></span>
+  <!-- Sobrepestaña: Confirmar reposición -->
+  <div id="sobrepestana-reponer" class="sobrepestana-fondo sobrepestana-top" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-reponer">
+    <div class="sobrepestana-panel sobrepestana-confirmacion">
+      <div class="perfil-barra-top">
+        <span id="titulo-confirmar-reponer" class="perfil-etiqueta">Confirmar reposición</span>
+        <button type="button" id="btn-cerrar-reponer" class="btn-sec" style="padding:6px 12px;">Cerrar</button>
       </div>
-      <button type="button" id="descargar-excel" class="btn-excel">Descargar Excel</button>
-    </div>
-    <div class="reposiciones-grid">
-      <section class="reposiciones-col col-tecnico">
-        <h3><span>Responsable: Técnico</span><span id="conteo-repo-tecnico" class="conteo"></span></h3>
-        <ul id="lista-repo-tecnico" class="repo-lista"></ul>
-      </section>
-      <section class="reposiciones-col col-atg">
-        <h3><span>Responsable: ATG</span><span id="conteo-repo-atg" class="conteo"></span></h3>
-        <ul id="lista-repo-atg" class="repo-lista"></ul>
-      </section>
-    </div>
-  </div>
-</main>
-
-<!-- Sobrepestaña: Perfil del técnico seleccionado -->
-<div id="sobrepestana-perfil" class="sobrepestana-fondo" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-nombre-texto">
-  <div class="sobrepestana-panel" id="sobrepestana-caja">
-    <div class="perfil-barra-top">
-      <span class="perfil-etiqueta">Perfil del técnico</span>
-      <button type="button" id="btn-cerrar-sobrepestana" class="btn-sec" style="padding:6px 12px;">Cerrar</button>
-    </div>
-
-    <div class="perfil-cabecera">
-      <div class="perfil-nombre-grupo">
-        <h2 id="perfil-nombre-texto"></h2>
-        <button type="button" id="btn-toggle-editar-perfil" class="btn-editar">Editar perfil</button>
+      <p id="texto-confirmar-reponer" class="confirmacion-texto"></p>
+      <div id="detalle-confirmar-reponer" class="confirmacion-detalle"></div>
+      <div class="confirmacion-acciones">
+        <button type="button" id="btn-no-reponer" class="btn-sec" style="padding:9px 16px;">No</button>
+        <button type="button" id="btn-si-reponer" class="btn-si">Sí</button>
       </div>
-    </div>
-
-    <div id="perfil-enlaces-vista" class="perfil-enlaces-vista"></div>
-
-    <form id="form-editar-perfil" class="editor-perfil-box" hidden>
-      <h4>Editar perfil del técnico</h4>
-      <div class="campo-perfil">
-        <label for="input-nombre-tecnico">Nombre del técnico</label>
-        <input id="input-nombre-tecnico" placeholder="Nombre del técnico" autocomplete="off">
-      </div>
-
-      <div class="campo-perfil">
-        <label>Botones de carpetas OneDrive</label>
-        <div id="lista-editor-enlaces"></div>
-        <div>
-          <button type="button" id="btn-agregar-enlace-od" class="btn-sec" style="padding:6px 12px;">+ Agregar botón OneDrive</button>
-        </div>
-      </div>
-
-      <div class="acciones-perfil-edit">
-        <div class="acciones-perfil-izq">
-          <button type="submit" style="padding:8px 16px;">Guardar perfil</button>
-          <button type="button" id="btn-cancelar-editar-perfil" class="btn-sec" style="padding:8px 14px;">Cancelar</button>
-        </div>
-        <button type="button" id="btn-eliminar-tecnico-perfil" class="btn-quitar">Eliminar técnico</button>
-      </div>
-    </form>
-
-    <div class="subtitulo-seccion">
-      <h3>Listado de herramientas</h3>
-      <button type="button" id="btn-toggle-editar-listado" class="btn-sec" style="padding:7px 14px;">Editar listado</button>
-    </div>
-
-    <form id="form-herr" class="agregar" hidden>
-      <input id="nueva-herr" placeholder="Nombre de la herramienta" autocomplete="off">
-      <button>Agregar herramienta</button>
-    </form>
-
-    <ul id="lista-herr" class="lista"></ul>
-  </div>
-</div>
-
-<!-- Sobrepestaña: Confirmar reposición -->
-<div id="sobrepestana-reponer" class="sobrepestana-fondo sobrepestana-top" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-reponer">
-  <div class="sobrepestana-panel sobrepestana-confirmacion">
-    <div class="perfil-barra-top">
-      <span id="titulo-confirmar-reponer" class="perfil-etiqueta">Confirmar reposición</span>
-      <button type="button" id="btn-cerrar-reponer" class="btn-sec" style="padding:6px 12px;">Cerrar</button>
-    </div>
-    <p id="texto-confirmar-reponer" class="confirmacion-texto"></p>
-    <div id="detalle-confirmar-reponer" class="confirmacion-detalle"></div>
-    <div class="confirmacion-acciones">
-      <button type="button" id="btn-no-reponer" class="btn-sec" style="padding:9px 16px;">No</button>
-      <button type="button" id="btn-si-reponer" class="btn-si">Sí</button>
     </div>
   </div>
 </div>
@@ -295,13 +634,102 @@ const sel = $("tecnico"), cuerpo = $("cuerpo"), panel = $("panel"),
       aviso = $("aviso"), confirmacion = $("confirmacion"),
       btnGuardar = $("guardar-checklist"), btn = $("descargar");
 
+let estaAutenticado = "{{ 'true' if autenticado else 'false' }}" === "true";
 let tecnicos = [];
-let tecnicoActivoId = null;     // técnico abierto en la sobrepestaña
-let editandoPerfil = false;     // solo true al pulsar "Editar perfil"
-let borradorEnlaces = [];       // enlaces en edición dentro de la sobrepestaña
-let editandoListado = false;    // solo true al pulsar "Editar listado"
-let estadoEditandoPos = null;   // índice de herramienta con editor de estado abierto
-let pendienteReponer = null;    // { tid, pos, herramienta, tecnicoNombre, estado, responsable }
+let tecnicoActivoId = null;
+let editandoPerfil = false;
+let borradorEnlaces = [];
+let editandoListado = false;
+let estadoEditandoPos = null;
+let pendienteReponer = null;
+
+// ---------- Tema Claro / Oscuro (Luna <-> Sol) ----------
+function obtenerTemaActual() {
+  return document.documentElement.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro";
+}
+
+function sincronizarBotonesTema() {
+  const esOscuro = obtenerTemaActual() === "oscuro";
+  const icono = esOscuro ? "☀️" : "🌙";
+  const etiqueta = esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+
+  [$("btn-tema-login"), $("btn-tema-app")].forEach(b => {
+    if (!b) return;
+    b.textContent = icono;
+    b.setAttribute("aria-label", etiqueta);
+    b.title = etiqueta;
+  });
+}
+
+function alternarTema() {
+  const siguiente = obtenerTemaActual() === "oscuro" ? "claro" : "oscuro";
+  document.documentElement.setAttribute("data-tema", siguiente);
+  localStorage.setItem("tema_inventario", siguiente);
+  sincronizarBotonesTema();
+}
+
+$("btn-tema-login").addEventListener("click", alternarTema);
+$("btn-tema-app").addEventListener("click", alternarTema);
+sincronizarBotonesTema();
+
+// ---------- Login / Sesión ----------
+function mostrarLogin() {
+  estaAutenticado = false;
+  tecnicos = [];
+  cerrarSobrepestana();
+  cerrarConfirmarReponer();
+  $("app-principal").hidden = true;
+  $("btn-tema-login").hidden = false;
+  $("pantalla-login").hidden = false;
+  $("login-usuario").value = "";
+  $("login-contrasena").value = "";
+  $("login-error").textContent = "";
+  $("login-usuario").focus();
+}
+
+async function iniciarAplicacion() {
+  estaAutenticado = true;
+  $("pantalla-login").hidden = true;
+  $("btn-tema-login").hidden = true;
+  $("app-principal").hidden = false;
+  tecnicos = await api("/api/tecnicos");
+  renderSelect();
+  renderInventario();
+  renderReposiciones();
+}
+
+$("form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const usuario = $("login-usuario").value.trim();
+  const contrasena = $("login-contrasena").value;
+  const errorEl = $("login-error");
+  const btnLogin = $("btn-login");
+  errorEl.textContent = "";
+  btnLogin.disabled = true;
+
+  try {
+    const res = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ usuario, contrasena })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      errorEl.textContent = data.error || "Usuario o contraseña incorrectos.";
+      return;
+    }
+    await iniciarAplicacion();
+  } catch {
+    errorEl.textContent = "Error de conexión con el servidor.";
+  } finally {
+    btnLogin.disabled = false;
+  }
+});
+
+$("btn-cerrar-sesion").addEventListener("click", async () => {
+  await fetch("/api/logout", { method: "POST" }).catch(() => {});
+  mostrarLogin();
+});
 
 // ---------- Comunicación con el servidor ----------
 async function api(url, metodo = "GET", datos) {
@@ -311,6 +739,10 @@ async function api(url, metodo = "GET", datos) {
     body: datos ? JSON.stringify(datos) : undefined
   });
   const r = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    mostrarLogin();
+    throw new Error(r.error || "Tu sesión expiró. Inicia sesión nuevamente.");
+  }
   if (!res.ok) throw new Error(r.error || "No se pudo guardar el cambio");
   return r;
 }
@@ -470,6 +902,10 @@ btn.addEventListener("click", async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tecnico: t.nombre, fecha, items })
     });
+    if (res.status === 401) {
+      mostrarLogin();
+      return;
+    }
     if (!res.ok) throw new Error();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(await res.blob());
@@ -530,7 +966,7 @@ function cerrarSobrepestana() {
   borradorEnlaces = [];
   editandoListado = false;
   estadoEditandoPos = null;
-  renderInventario();
+  if (estaAutenticado) renderInventario();
 }
 
 $("btn-cerrar-sobrepestana").addEventListener("click", cerrarSobrepestana);
@@ -751,9 +1187,17 @@ function renderInventario() {
 
     const meta = document.createElement("div");
     meta.className = "herr-meta";
-    const respTxt = h.estado && h.estado !== "Completo" && h.responsable ? ` · Resp: ${h.responsable}` : "";
-    const fechaTxt = h.ultima_revision ? ` · Última revisión: ${h.ultima_revision}` : "";
-    meta.innerHTML = `${badgeEstado(h.estado)}${respTxt}${fechaTxt}`;
+    meta.innerHTML = badgeEstado(h.estado);
+    if (h.estado && h.estado !== "Completo" && h.responsable) {
+      const respSpan = document.createElement("span");
+      respSpan.textContent = ` · Responsable: ${h.responsable}`;
+      meta.appendChild(respSpan);
+    }
+    if (h.fecha) {
+      const fechaSpan = document.createElement("span");
+      fechaSpan.textContent = ` · ${h.fecha}`;
+      meta.appendChild(fechaSpan);
+    }
 
     info.append(titulo, meta);
 
@@ -769,8 +1213,7 @@ function renderInventario() {
 
     const btnEstado = document.createElement("button");
     btnEstado.type = "button";
-    btnEstado.className = "btn-sec";
-    btnEstado.style.padding = "6px 10px";
+    btnEstado.className = "btn-editar";
     btnEstado.textContent = estadoEditandoPos === i ? "Cerrar estado" : "Estado";
     btnEstado.addEventListener("click", () => {
       estadoEditandoPos = estadoEditandoPos === i ? null : i;
@@ -779,33 +1222,16 @@ function renderInventario() {
     acciones.appendChild(btnEstado);
 
     if (editandoListado) {
-      const btnEditar = document.createElement("button");
-      btnEditar.type = "button";
-      btnEditar.className = "btn-editar";
-      btnEditar.textContent = "Editar";
-      btnEditar.addEventListener("click", async () => {
-        const nuevoNombre = prompt("Nuevo nombre de la herramienta:", h.nombre);
-        if (nuevoNombre === null) return;
-        const limpio = nuevoNombre.trim();
-        if (!limpio) {
-          alert("Escribe un nombre válido.");
-          return;
-        }
-        await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "PUT", { nombre: limpio }));
-      });
-
       const btnQuitar = document.createElement("button");
       btnQuitar.type = "button";
       btnQuitar.className = "btn-quitar";
       btnQuitar.textContent = "Quitar";
-      btnQuitar.addEventListener("click", () => {
-        if (confirm(`¿Quitar "${h.nombre}" del inventario de ${t.nombre}?`)) {
-          if (estadoEditandoPos === i) estadoEditandoPos = null;
-          cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "DELETE"));
-        }
+      btnQuitar.addEventListener("click", async () => {
+        if (estadoEditandoPos === i) estadoEditandoPos = null;
+        else if (estadoEditandoPos !== null && i < estadoEditandoPos) estadoEditandoPos--;
+        await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "DELETE"));
       });
-
-      acciones.append(btnEditar, btnQuitar);
+      acciones.appendChild(btnQuitar);
     }
 
     fila.append(info, acciones);
@@ -816,52 +1242,46 @@ function renderInventario() {
       editor.className = "editor-estado";
 
       const selEstado = document.createElement("select");
-      [["", "Sin revisar"], ...ESTADOS.map(e => [e, e])].forEach(([val, lbl]) => {
-        const opt = new Option(lbl, val);
-        if ((h.estado || "") === val) opt.selected = true;
-        selEstado.add(opt);
-      });
+      selEstado.innerHTML = '<option value="">Sin revisar</option>' +
+        ESTADOS.map(op => `<option value="${op}"${h.estado === op ? " selected" : ""}>${op}</option>`).join("");
 
       const selResp = document.createElement("select");
-      [["", "Sin responsable"], ...RESPONSABLES.map(r => [r, r])].forEach(([val, lbl]) => {
-        const opt = new Option(lbl, val);
-        if ((h.responsable || "") === val) opt.selected = true;
-        selResp.add(opt);
-      });
+      selResp.innerHTML = '<option value="">Responsable...</option>' +
+        RESPONSABLES.map(op => `<option value="${op}"${h.responsable === op ? " selected" : ""}>${op}</option>`).join("");
       selResp.hidden = !selEstado.value || selEstado.value === "Completo";
+
+      const inpCom = document.createElement("input");
+      inpCom.type = "text";
+      inpCom.className = "editor-comentario";
+      inpCom.placeholder = "Comentario (opcional)...";
+      inpCom.value = h.comentario || "";
 
       selEstado.addEventListener("change", () => {
         selResp.hidden = !selEstado.value || selEstado.value === "Completo";
         if (selResp.hidden) selResp.value = "";
       });
 
-      const inpComentario = document.createElement("input");
-      inpComentario.type = "text";
-      inpComentario.className = "editor-comentario";
-      inpComentario.placeholder = "Comentario (opcional)...";
-      inpComentario.value = h.comentario || "";
-
       const btnGuardarEstado = document.createElement("button");
       btnGuardarEstado.type = "button";
       btnGuardarEstado.style.padding = "6px 12px";
-      btnGuardarEstado.textContent = "Guardar estado";
+      btnGuardarEstado.textContent = "Guardar";
       btnGuardarEstado.addEventListener("click", async () => {
-        const est = selEstado.value || null;
-        const resp = est && est !== "Completo" ? selResp.value : "";
-        if (est && est !== "Completo" && !resp) {
-          alert("Selecciona un responsable para este estado.");
+        const nuevoEstado = selEstado.value;
+        const nuevoResp = nuevoEstado && nuevoEstado !== "Completo" ? selResp.value : "";
+        if (nuevoEstado && nuevoEstado !== "Completo" && !nuevoResp) {
+          alert("Selecciona un responsable (Técnico o ATG).");
           return;
         }
-        const ok = await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}/estado`, "PATCH", {
-          estado: est,
-          responsable: resp,
-          comentario: inpComentario.value.trim(),
+        const ok = await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}/estado`, "PUT", {
+          estado: nuevoEstado,
+          responsable: nuevoResp,
+          comentario: inpCom.value.trim(),
           fecha: $("fecha").value
         }));
         if (ok) estadoEditandoPos = null;
       });
 
-      editor.append(selEstado, selResp, inpComentario, btnGuardarEstado);
+      editor.append(selEstado, selResp, inpCom, btnGuardarEstado);
       li.appendChild(editor);
     }
 
@@ -869,15 +1289,63 @@ function renderInventario() {
   });
 }
 
-// ---------- Reposiciones y confirmación de Reponer ----------
+$("form-tecnico").addEventListener("submit", async e => {
+  e.preventDefault();
+  const inp = $("nuevo-tecnico");
+  const nombre = inp.value.trim();
+  if (!nombre) return;
+  if (await cambiar(api("/api/tecnicos", "POST", { nombre }))) {
+    inp.value = "";
+    inp.focus();
+  }
+});
+
+$("form-herr").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!tecnicoActivoId) return;
+  const inp = $("nueva-herr");
+  const nombre = inp.value.trim();
+  if (!nombre) return;
+  if (await cambiar(api(`/api/tecnicos/${tecnicoActivoId}/herramientas`, "POST", { nombre }))) {
+    inp.value = "";
+    inp.focus();
+  }
+});
+
+// ---------- Reposiciones y Confirmación ----------
+function obtenerReposiciones() {
+  const porTecnico = [];
+  const porAtg = [];
+  tecnicos.forEach(t => {
+    (t.herramientas || []).forEach((h, pos) => {
+      if (ESTADOS_REPOSICION.has(h.estado)) {
+        const resp = h.responsable === "ATG" ? "ATG" : "Técnico";
+        const registro = {
+          tid: t.id,
+          pos,
+          tecnicoNombre: t.nombre,
+          herramienta: h.nombre,
+          estado: h.estado,
+          responsable: resp,
+          comentario: h.comentario || "",
+          fecha: h.fecha || ""
+        };
+        if (resp === "ATG") porAtg.push(registro);
+        else porTecnico.push(registro);
+      }
+    });
+  });
+  return { porTecnico, porAtg };
+}
+
 function abrirConfirmarReponer(item) {
   pendienteReponer = item;
-  $("texto-confirmar-reponer").textContent =
-    `¿Confirmas que se repuso la herramienta "${item.herramienta}" para pasar su estado a Completo?`;
+  $("texto-confirmar-reponer").textContent = "¿Confirmas que esta herramienta ya fue repuesta y quedó en estado Completo?";
   $("detalle-confirmar-reponer").innerHTML =
-    `<strong>Técnico:</strong> ${item.tecnicoNombre}<br>` +
-    `<strong>Estado actual:</strong> ${item.estado}<br>` +
-    `<strong>Responsable actual:</strong> ${item.responsable || "—"}`;
+    `<strong>Herramienta:</strong> ${escapeHtml(item.herramienta)}<br>` +
+    `<strong>Responsable:</strong> ${escapeHtml(item.responsable)}<br>` +
+    `<strong>Técnico:</strong> ${escapeHtml(item.tecnicoNombre)}<br>` +
+    `<strong>Estado actual:</strong> ${escapeHtml(item.estado)}`;
   $("sobrepestana-reponer").hidden = false;
   $("btn-si-reponer").focus();
 }
@@ -885,6 +1353,14 @@ function abrirConfirmarReponer(item) {
 function cerrarConfirmarReponer() {
   pendienteReponer = null;
   $("sobrepestana-reponer").hidden = true;
+}
+
+function escapeHtml(texto) {
+  return String(texto || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 $("btn-cerrar-reponer").addEventListener("click", cerrarConfirmarReponer);
@@ -896,22 +1372,22 @@ $("sobrepestana-reponer").addEventListener("click", e => {
 $("btn-si-reponer").addEventListener("click", async () => {
   if (!pendienteReponer) return;
   const item = pendienteReponer;
-  $("btn-si-reponer").disabled = true;
-  $("btn-no-reponer").disabled = true;
+  const btnSi = $("btn-si-reponer");
+  btnSi.disabled = true;
   try {
-    const ok = await cambiar(api(`/api/tecnicos/${item.tid}/herramientas/${item.pos}/estado`, "PATCH", {
+    const ok = await cambiar(api(`/api/tecnicos/${item.tid}/herramientas/${item.pos}/estado`, "PUT", {
       estado: "Completo",
       responsable: "",
+      comentario: item.comentario,
       fecha: $("fecha").value
     }));
     if (ok) cerrarConfirmarReponer();
   } finally {
-    $("btn-si-reponer").disabled = false;
-    $("btn-no-reponer").disabled = false;
+    btnSi.disabled = false;
   }
 });
 
-function crearTarjetaReposicion(item, esAtg) {
+function crearTarjetaReposicion(item, esColumnaAtg) {
   const li = document.createElement("li");
   li.className = "repo-item";
 
@@ -929,26 +1405,31 @@ function crearTarjetaReposicion(item, esAtg) {
   btnReponer.addEventListener("click", () => abrirConfirmarReponer(item));
 
   top.append(herr, btnReponer);
+  li.appendChild(top);
 
-  const respGrande = document.createElement("div");
-  respGrande.className = "repo-responsable-grande";
-  respGrande.textContent = esAtg ? "ATG" : item.tecnicoNombre;
+  if (esColumnaAtg) {
+    const respGrande = document.createElement("div");
+    respGrande.className = "repo-responsable-grande";
+    respGrande.textContent = item.responsable;
 
-  li.append(top, respGrande);
-
-  if (esAtg) {
     const pertenece = document.createElement("div");
     pertenece.className = "repo-pertenece";
-    pertenece.textContent = `Pertenece a: ${item.tecnicoNombre}`;
-    li.appendChild(pertenece);
+    pertenece.textContent = `Técnico: ${item.tecnicoNombre}`;
+
+    li.append(respGrande, pertenece);
+  } else {
+    const tecGrande = document.createElement("div");
+    tecGrande.className = "repo-responsable-grande";
+    tecGrande.textContent = item.tecnicoNombre;
+    li.appendChild(tecGrande);
   }
 
   const extra = document.createElement("div");
   extra.className = "repo-extra";
   extra.innerHTML = badgeEstado(item.estado);
-  if (item.ultima_revision) {
+  if (item.fecha) {
     const f = document.createElement("span");
-    f.textContent = `Rev: ${item.ultima_revision}`;
+    f.textContent = `· ${item.fecha}`;
     extra.appendChild(f);
   }
   li.appendChild(extra);
@@ -964,89 +1445,70 @@ function crearTarjetaReposicion(item, esAtg) {
 }
 
 function renderReposiciones() {
-  const paraTecnico = [];
-  const paraAtg = [];
+  const { porTecnico, porAtg } = obtenerReposiciones();
+  const total = porTecnico.length + porAtg.length;
 
-  tecnicos.forEach(t => {
-    (t.herramientas || []).forEach((h, i) => {
-      if (!ESTADOS_REPOSICION.has(h.estado)) return;
-      const registro = {
-        tid: t.id,
-        pos: i,
-        tecnicoNombre: t.nombre,
-        herramienta: h.nombre,
-        estado: h.estado,
-        responsable: h.responsable || "",
-        comentario: h.comentario || "",
-        ultima_revision: h.ultima_revision || ""
-      };
-      if (h.responsable === "ATG") {
-        paraAtg.push(registro);
-      } else {
-        paraTecnico.push(registro);
-      }
-    });
-  });
-
-  const total = paraTecnico.length + paraAtg.length;
-  $("resumen-reposiciones").textContent = `${total} herramienta(s) pendiente(s)`;
-  $("conteo-repo-tecnico").textContent = `${paraTecnico.length}`;
-  $("conteo-repo-atg").textContent = `${paraAtg.length}`;
+  $("resumen-reposiciones").textContent = `${total} pendiente(s)`;
+  $("conteo-repo-tecnico").textContent = `${porTecnico.length}`;
+  $("conteo-repo-atg").textContent = `${porAtg.length}`;
 
   const ulTec = $("lista-repo-tecnico");
-  ulTec.innerHTML = paraTecnico.length
-    ? ""
-    : '<li class="vacio">No hay herramientas pendientes a cargo de un técnico.</li>';
-  paraTecnico.forEach(item => ulTec.appendChild(crearTarjetaReposicion(item, false)));
-
   const ulAtg = $("lista-repo-atg");
-  ulAtg.innerHTML = paraAtg.length
-    ? ""
-    : '<li class="vacio">No hay herramientas pendientes a cargo de ATG.</li>';
-  paraAtg.forEach(item => ulAtg.appendChild(crearTarjetaReposicion(item, true)));
+  ulTec.innerHTML = "";
+  ulAtg.innerHTML = "";
+
+  if (!porTecnico.length) {
+    ulTec.innerHTML = '<li class="vacio">Sin reposiciones pendientes para Técnico.</li>';
+  } else {
+    porTecnico.forEach(item => ulTec.appendChild(crearTarjetaReposicion(item, false)));
+  }
+
+  if (!porAtg.length) {
+    ulAtg.innerHTML = '<li class="vacio">Sin reposiciones pendientes para ATG.</li>';
+  } else {
+    porAtg.forEach(item => ulAtg.appendChild(crearTarjetaReposicion(item, true)));
+  }
 }
 
 $("descargar-excel").addEventListener("click", async () => {
   const btnExcel = $("descargar-excel");
   btnExcel.disabled = true;
   try {
-    const res = await fetch("/api/reposiciones/excel");
+    const res = await fetch("/reposiciones/excel");
+    if (res.status === 401) {
+      mostrarLogin();
+      return;
+    }
     if (!res.ok) throw new Error();
-    const blob = await res.blob();
-    const disposition = res.headers.get("Content-Disposition") || "";
-    const match = disposition.match(/filename="?([^"]+)"?/);
-    const nombreArchivo = match ? match[1] : `Reposiciones_${$("fecha").value || "hoy"}.xlsx`;
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = nombreArchivo;
+    a.href = URL.createObjectURL(await res.blob());
+    a.download = `Reposiciones_${$("fecha").value || "hoy"}.xlsx`;
     a.click();
     URL.revokeObjectURL(a.href);
   } catch {
-    alert("No se pudo generar el archivo Excel. Revisa que el servidor esté encendido y openpyxl instalado.");
+    alert("No se pudo descargar el archivo de Excel.");
   } finally {
     btnExcel.disabled = false;
   }
 });
 
-$("form-tecnico").addEventListener("submit", async e => {
-  e.preventDefault();
-  const input = $("nuevo-tecnico");
-  if (await cambiar(api("/api/tecnicos", "POST", { nombre: input.value }))) {
-    input.value = "";
-    input.focus();
+// ---------- Carga inicial ----------
+(async function cargar() {
+  if (!estaAutenticado) {
+    $("btn-tema-login").hidden = false;
+    $("login-usuario").focus();
+    return;
   }
-});
-
-$("form-herr").addEventListener("submit", async e => {
-  e.preventDefault();
-  const input = $("nueva-herr");
-  if (await cambiar(api(`/api/tecnicos/${tecnicoActivoId}/herramientas`, "POST", { nombre: input.value }))) {
-    input.value = "";
-    input.focus();
+  $("btn-tema-login").hidden = true;
+  try {
+    tecnicos = await api("/api/tecnicos");
+    renderSelect();
+    renderInventario();
+    renderReposiciones();
+  } catch (e) {
+    alert(e.message);
   }
-});
-
-cambiar(api("/api/tecnicos"));
+})();
 </script>
 </body>
 </html>
