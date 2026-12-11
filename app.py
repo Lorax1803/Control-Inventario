@@ -22,7 +22,7 @@ USUARIO_LOGIN = os.environ.get("APP_LOGIN_USER", "Operacionesatg")
 CONTRASENA_LOGIN = os.environ.get("APP_LOGIN_PASS", "0p3r4cIoNez2026")
 
 BASE_DIR = Path(__file__).resolve().parent
-RUTA_LOCAL = BASE_DIR / "datos_local.json"
+RUTA_LOCAL = BASE_DIR / "datos.json"
 RUTA_LOGO = BASE_DIR / "static" / "logo_atg.png"
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
@@ -100,6 +100,8 @@ def normalizar_tecnico(t):
 
 
 def normalizar_lista(datos):
+    if isinstance(datos, dict):
+        datos = datos.get("tecnicos") or []
     if not isinstance(datos, list):
         return []
     salida = []
@@ -135,6 +137,15 @@ def asegurar_tabla_pg():
         conn.commit()
 
 
+def leer_archivo_local():
+    if not RUTA_LOCAL.exists():
+        return []
+    try:
+        return normalizar_lista(json.loads(RUTA_LOCAL.read_text(encoding="utf-8")))
+    except Exception:
+        return []
+
+
 def cargar_datos():
     if DATABASE_URL:
         asegurar_tabla_pg()
@@ -142,18 +153,19 @@ def cargar_datos():
             with conn.cursor() as cur:
                 cur.execute("SELECT datos_json FROM estado_inventario WHERE id = 1")
                 fila = cur.fetchone()
-                if not fila:
-                    return []
-                try:
-                    return normalizar_lista(json.loads(fila["datos_json"]))
-                except Exception:
-                    return []
-    if not RUTA_LOCAL.exists():
-        return []
-    try:
-        return normalizar_lista(json.loads(RUTA_LOCAL.read_text(encoding="utf-8")))
-    except Exception:
-        return []
+                datos_pg = []
+                if fila:
+                    try:
+                        datos_pg = normalizar_lista(json.loads(fila["datos_json"]))
+                    except Exception:
+                        datos_pg = []
+                if datos_pg:
+                    return datos_pg
+                datos_archivo = leer_archivo_local()
+                if datos_archivo:
+                    return guardar_datos(datos_archivo)
+                return []
+    return leer_archivo_local()
 
 
 def guardar_datos(lista_tecnicos):
