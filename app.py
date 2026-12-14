@@ -8,6 +8,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.shared import Inches
 from flask import Flask, jsonify, render_template, request, send_file, session
 from openpyxl import Workbook
@@ -54,7 +56,14 @@ def normalizar_enlaces(enlaces):
 def normalizar_herramienta(h):
     if isinstance(h, str):
         nombre = h.strip()
-        return {"nombre": nombre, "estado": "", "responsable": "", "comentario": "", "fecha": ""}
+        return {
+            "nombre": nombre,
+            "estado": "",
+            "responsable": "",
+            "comentario": "",
+            "fecha": "",
+            "ultima_revision": "",
+        }
     if not isinstance(h, dict):
         return None
     nombre = (h.get("nombre") or "").strip()
@@ -69,13 +78,14 @@ def normalizar_herramienta(h):
     elif responsable not in {"Técnico", "ATG"}:
         responsable = "Técnico"
     comentario = (h.get("comentario") or "").strip()
-    fecha = (h.get("fecha") or "").strip()
+    fecha_raw = (h.get("fecha") or h.get("ultima_revision") or "").strip()
     return {
         "nombre": nombre,
         "estado": estado,
         "responsable": responsable,
         "comentario": comentario,
-        "fecha": fecha,
+        "fecha": fecha_raw,
+        "ultima_revision": fecha_raw,
     }
 
 
@@ -170,8 +180,8 @@ def cargar_datos():
 
 def guardar_datos(lista_tecnicos):
     limpios = normalizar_lista(lista_tecnicos)
-    payload = json.dumps(limpios, ensure_ascii=False)
     if DATABASE_URL:
+        payload = json.dumps(limpios, ensure_ascii=False)
         asegurar_tabla_pg()
         with get_pg_conn() as conn:
             with conn.cursor() as cur:
@@ -185,8 +195,19 @@ def guardar_datos(lista_tecnicos):
                 )
             conn.commit()
     else:
-        RUTA_LOCAL.write_text(payload, encoding="utf-8")
+        payload_local = json.dumps({"tecnicos": limpios}, indent=2, ensure_ascii=False)
+        RUTA_LOCAL.write_text(payload_local, encoding="utf-8")
     return limpios
+
+
+def _xml_fila_sin_corte(row):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:cantSplit"))
+
+
+def _xml_encabezado_tabla(row):
+    trPr = row._tr.get_or_add_trPr()
+    trPr.append(OxmlElement("w:tblHeader"))
 
 
 @app.route("/")
@@ -292,6 +313,7 @@ def api_agregar_herramienta(tid):
                     "responsable": "",
                     "comentario": "",
                     "fecha": "",
+                    "ultima_revision": "",
                 }
             )
             return jsonify(guardar_datos(lista)), 201
@@ -336,10 +358,12 @@ def api_actualizar_estado_herramienta(tid, pos):
         if t["id"] == tid:
             if pos < 0 or pos >= len(t["herramientas"]):
                 return jsonify({"error": "Herramienta no encontrada."}), 404
+            fecha_final = fecha if estado else ""
             t["herramientas"][pos]["estado"] = estado
             t["herramientas"][pos]["responsable"] = responsable
             t["herramientas"][pos]["comentario"] = comentario
-            t["herramientas"][pos]["fecha"] = fecha if estado else ""
+            t["herramientas"][pos]["fecha"] = fecha_final
+            t["herramientas"][pos]["ultima_revision"] = fecha_final
             return jsonify(guardar_datos(lista))
 
     return jsonify({"error": "Técnico no encontrado."}), 404
@@ -374,6 +398,7 @@ def api_guardar_checklist(tid):
                 t["herramientas"][pos]["responsable"] = responsable
                 t["herramientas"][pos]["comentario"] = comentario
                 t["herramientas"][pos]["fecha"] = fecha
+                t["herramientas"][pos]["ultima_revision"] = fecha
 
             return jsonify(guardar_datos(lista))
 
@@ -389,36 +414,81 @@ def generar_word():
     items = datos.get("items") or []
 
     doc = Document()
+
+    for sec in doc.sections:
+        sec.top_margin = Inches(0.6)
+        sec.bottom_margin = Inches(0.6)
+        sec.left_margin = Inches(0.65)
+        sec.right_margin = Inches(0.65)
+
     tabla_enc = doc.add_table(rows=1, cols=2)
     tabla_enc.autofit = False
     celda_izq, celda_der = tabla_enc.rows[0].cells
-    celda_izq.width = Inches(3.2)
-    celda_der.width = Inches(3.3)
+    celda_izq.width = Inches(3.6)
+    celda_der.width = Inches(3.6)
 
     if RUTA_LOGO.exists():
         p_logo = celda_izq.paragraphs[0]
         p_logo.add_run().add_picture(str(RUTA_LOGO), width=Inches(1.6))
 
     p_info = celda_der.paragraphs[0]
+    p_info.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p_info.add_run("CONTROL DE HERRAMIENTAS\n").bold = True
     p_info.add_run(f"Técnico: {tecnico}\nFecha: {fecha}")
 
     doc.add_paragraph("")
 
     encabezados = ["No.", "Herramienta", "Estado", "Responsable", "Comentario"]
+    anchos = [Inches(0.45), Inches(2.65), Inches(1.15), Inches(1.05), Inches(1.9)]
+
     tabla = doc.add_table(rows=1, cols=len(encabezados))
     tabla.style = "Table Grid"
+    tabla.autofit = False
+
+    _xml_encabezado_tabla(tabla.rows[0])
+    _xml_fila_sin_corte(tabla.rows[0])
+
     for idx, texto in enumerate(encabezados):
-        run = tabla.rows[0].cells[idx].paragraphs[0].add_run(texto)
+        celda = tabla.rows[0].cells[idx]
+        celda.width = anchos[idx]
+        run = celda.paragraphs[0].add_run(texto)
         run.bold = True
 
     for i, item in enumerate(items, start=1):
-        fila = tabla.add_row().cells
-        fila[0].text = str(i)
-        fila[1].text = str(item.get("herramienta") or "")
-        fila[2].text = str(item.get("estado") or "")
-        fila[3].text = str(item.get("responsable") or "-")
-        fila[4].text = str(item.get("comentario") or "")
+        row = tabla.add_row()
+        _xml_fila_sin_corte(row)
+        fila = row.cells
+        valores = [
+            str(i),
+            str(item.get("herramienta") or ""),
+            str(item.get("estado") or ""),
+            str(item.get("responsable") or "-"),
+            str(item.get("comentario") or ""),
+        ]
+        for idx, val in enumerate(valores):
+            fila[idx].width = anchos[idx]
+            fila[idx].text = val
+
+    p_sep = doc.add_paragraph("")
+    p_sep.paragraph_format.keep_with_next = True
+
+    tabla_firmas = doc.add_table(rows=1, cols=2)
+    tabla_firmas.autofit = False
+    _xml_fila_sin_corte(tabla_firmas.rows[0])
+
+    c_op, c_tec = tabla_firmas.rows[0].cells
+    c_op.width = Inches(3.6)
+    c_tec.width = Inches(3.6)
+
+    p_op = c_op.paragraphs[0]
+    p_op.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_op.add_run("\n\n_______________________________\n")
+    p_op.add_run("Firma de Operaciones").bold = True
+
+    p_tec = c_tec.paragraphs[0]
+    p_tec.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_tec.add_run("\n\n_______________________________\n")
+    p_tec.add_run(f"Firma de Técnico\n({tecnico})").bold = True
 
     buf = io.BytesIO()
     doc.save(buf)
@@ -459,7 +529,7 @@ def descargar_reposiciones_excel():
                         t.get("nombre") or "",
                         h.get("nombre") or "",
                         h.get("estado") or "",
-                        h.get("fecha") or "",
+                        h.get("fecha") or h.get("ultima_revision") or "",
                         h.get("comentario") or "",
                     ]
                 )
