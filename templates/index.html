@@ -392,6 +392,38 @@
 
   .herr-fila { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
   .herr-info { display:flex; flex-direction:column; gap:3px; min-width:180px; flex:1; }
+  .herr-titulo-wrap { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .btn-lapiz-nombre {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:0;
+    padding:3px 5px;
+    border-radius:4px;
+    color:var(--resp);
+    cursor:pointer;
+    line-height:1;
+  }
+  html[data-tema="oscuro"] .btn-lapiz-nombre {
+    color:var(--acento);
+  }
+  .btn-lapiz-nombre:hover {
+    background:var(--hover-item);
+  }
+  .editor-nombre-herr {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    width:100%;
+  }
+  .editor-nombre-herr input {
+    flex:1;
+    min-width:180px;
+    padding:6px 10px;
+    font-weight:600;
+  }
   .herr-meta { font-size:.86rem; color:var(--tenue); }
   .herr-comentario { font-size:.88rem; margin-top:2px; }
   .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:.82rem; font-weight:600; color:#fff; }
@@ -641,6 +673,7 @@ let editandoPerfil = false;
 let borradorEnlaces = [];
 let editandoListado = false;
 let estadoEditandoPos = null;
+let nombreEditandoPos = null;
 let pendienteReponer = null;
 
 // ---------- Tema Claro / Oscuro (Luna <-> Sol) ----------
@@ -957,6 +990,7 @@ function abrirSobrepestana(tid) {
   borradorEnlaces = [];
   editandoListado = false;
   estadoEditandoPos = null;
+  nombreEditandoPos = null;
   renderInventario();
 }
 
@@ -966,6 +1000,7 @@ function cerrarSobrepestana() {
   borradorEnlaces = [];
   editandoListado = false;
   estadoEditandoPos = null;
+  nombreEditandoPos = null;
   if (estaAutenticado) renderInventario();
 }
 
@@ -1105,6 +1140,7 @@ $("btn-eliminar-tecnico-perfil").addEventListener("click", async () => {
 
 $("btn-toggle-editar-listado").addEventListener("click", () => {
   editandoListado = !editandoListado;
+  if (!editandoListado) nombreEditandoPos = null;
   renderInventario();
   if (editandoListado) $("nueva-herr").focus();
 });
@@ -1116,6 +1152,7 @@ function renderInventario() {
     borradorEnlaces = [];
     editandoListado = false;
     estadoEditandoPos = null;
+    nombreEditandoPos = null;
   }
 
   const lt = $("lista-tecnicos");
@@ -1182,8 +1219,89 @@ function renderInventario() {
     const info = document.createElement("div");
     info.className = "herr-info";
 
-    const titulo = document.createElement("strong");
-    titulo.textContent = h.nombre;
+    if (editandoListado && nombreEditandoPos === i) {
+      const editorNombre = document.createElement("div");
+      editorNombre.className = "editor-nombre-herr";
+
+      const inpNombre = document.createElement("input");
+      inpNombre.type = "text";
+      inpNombre.value = h.nombre;
+      inpNombre.placeholder = "Nombre de la herramienta";
+      inpNombre.setAttribute("aria-label", "Nuevo nombre de la herramienta");
+
+      const guardarNombre = async () => {
+        const nuevoNombre = inpNombre.value.trim();
+        if (!nuevoNombre) {
+          alert("El nombre de la herramienta no puede estar vacío.");
+          inpNombre.focus();
+          return;
+        }
+        if (nuevoNombre === h.nombre) {
+          nombreEditandoPos = null;
+          renderInventario();
+          return;
+        }
+        const ok = await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "PUT", {
+          nombre: nuevoNombre
+        }));
+        if (ok) nombreEditandoPos = null;
+      };
+
+      inpNombre.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          guardarNombre();
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          e.stopPropagation();
+          nombreEditandoPos = null;
+          renderInventario();
+        }
+      });
+
+      const btnGuardarNombre = document.createElement("button");
+      btnGuardarNombre.type = "button";
+      btnGuardarNombre.style.padding = "6px 12px";
+      btnGuardarNombre.textContent = "Guardar";
+      btnGuardarNombre.addEventListener("click", guardarNombre);
+
+      const btnCancelarNombre = document.createElement("button");
+      btnCancelarNombre.type = "button";
+      btnCancelarNombre.className = "btn-sec";
+      btnCancelarNombre.style.padding = "6px 10px";
+      btnCancelarNombre.textContent = "Cancelar";
+      btnCancelarNombre.addEventListener("click", () => {
+        nombreEditandoPos = null;
+        renderInventario();
+      });
+
+      editorNombre.append(inpNombre, btnGuardarNombre, btnCancelarNombre);
+      info.appendChild(editorNombre);
+      setTimeout(() => { inpNombre.focus(); inpNombre.select(); }, 0);
+    } else {
+      const tituloWrap = document.createElement("div");
+      tituloWrap.className = "herr-titulo-wrap";
+
+      const titulo = document.createElement("strong");
+      titulo.textContent = h.nombre;
+      tituloWrap.appendChild(titulo);
+
+      if (editandoListado) {
+        const btnLapiz = document.createElement("button");
+        btnLapiz.type = "button";
+        btnLapiz.className = "btn-lapiz-nombre";
+        btnLapiz.title = "Editar nombre";
+        btnLapiz.setAttribute("aria-label", `Editar nombre de ${h.nombre}`);
+        btnLapiz.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>';
+        btnLapiz.addEventListener("click", () => {
+          nombreEditandoPos = i;
+          renderInventario();
+        });
+        tituloWrap.appendChild(btnLapiz);
+      }
+
+      info.appendChild(tituloWrap);
+    }
 
     const meta = document.createElement("div");
     meta.className = "herr-meta";
@@ -1199,7 +1317,7 @@ function renderInventario() {
       meta.appendChild(fechaSpan);
     }
 
-    info.append(titulo, meta);
+    info.appendChild(meta);
 
     if (h.comentario) {
       const comDiv = document.createElement("div");
@@ -1229,6 +1347,8 @@ function renderInventario() {
       btnQuitar.addEventListener("click", async () => {
         if (estadoEditandoPos === i) estadoEditandoPos = null;
         else if (estadoEditandoPos !== null && i < estadoEditandoPos) estadoEditandoPos--;
+        if (nombreEditandoPos === i) nombreEditandoPos = null;
+        else if (nombreEditandoPos !== null && i < nombreEditandoPos) nombreEditandoPos--;
         await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "DELETE"));
       });
       acciones.appendChild(btnQuitar);
