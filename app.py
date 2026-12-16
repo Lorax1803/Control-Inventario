@@ -16,6 +16,9 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 import psycopg
 from psycopg.rows import dict_row
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.table import Table, TableStyleInfo
+
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
@@ -506,37 +509,104 @@ def generar_word():
 @login_requerido_api
 def descargar_reposiciones_excel():
     lista = cargar_datos()
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "Reposiciones"
 
-    encabezados = ["Responsable", "Técnico", "Herramienta", "Estado", "Fecha", "Comentario"]
-    ws.append(encabezados)
-
-    relleno_cabecera = PatternFill(start_color="2F3A45", end_color="2F3A45", fill_type="solid")
-    fuente_cabecera = Font(color="FFFFFF", bold=True)
-    for celda in ws[1]:
-        celda.fill = relleno_cabecera
-        celda.font = fuente_cabecera
+    filas_tecnico = []
+    filas_atg = []
+    filas_todas = []
 
     for t in lista:
+        tecnico_nombre = t.get("nombre") or ""
         for h in t.get("herramientas") or []:
             if h.get("estado") in {"Incompleto", "En mal estado"}:
                 resp = "ATG" if h.get("responsable") == "ATG" else "Técnico"
-                ws.append(
-                    [
-                        resp,
-                        t.get("nombre") or "",
-                        h.get("nombre") or "",
-                        h.get("estado") or "",
-                        h.get("fecha") or h.get("ultima_revision") or "",
-                        h.get("comentario") or "",
-                    ]
-                )
+                fila = [
+                    resp,
+                    tecnico_nombre,
+                    h.get("nombre") or "",
+                    h.get("estado") or "",
+                    h.get("fecha") or h.get("ultima_revision") or "",
+                    h.get("comentario") or "",
+                ]
+                filas_todas.append(fila)
+                if resp == "ATG":
+                    filas_atg.append(fila)
+                else:
+                    filas_tecnico.append(fila)
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Reposiciones"
+    ws.views.sheetView[0].showGridLines = True
+
+    encabezados = ["Responsable", "Técnico", "Herramienta", "Estado", "Fecha", "Comentario"]
+    estilo_titulo = Font(size=12, bold=True, color="FFFFFF")
+    relleno_titulo = PatternFill(start_color="2F3A45", end_color="2F3A45", fill_type="solid")
+    estilo_vacio = Font(italic=True, color="6B7680")
+
+    def agregar_bloque_tabla(titulo_seccion, nombre_tabla, filas_datos, fila_inicio):
+        ws.cell(row=fila_inicio, column=1, value=titulo_seccion)
+        celda_titulo = ws.cell(row=fila_inicio, column=1)
+        celda_titulo.font = estilo_titulo
+        for col_idx in range(1, len(encabezados) + 1):
+            ws.cell(row=fila_inicio, column=col_idx).fill = relleno_titulo
+
+        fila_header = fila_inicio + 1
+        ws.append(encabezados)
+
+        datos_a_escribir = filas_datos if filas_datos else [["-", "-", "Sin registros pendientes", "-", "-", "-"]]
+        for fila in datos_a_escribir:
+            ws.append(fila)
+
+        fila_fin = fila_header + len(datos_a_escribir)
+        rango = f"A{fila_header}:{get_column_letter(len(encabezados))}{fila_fin}"
+
+        tabla = Table(displayName=nombre_tabla, ref=rango)
+        estilo = TableStyleInfo(
+            name="TableStyleMedium2",
+            showFirstColumn=False,
+            showLastColumn=False,
+            showRowStripes=True,
+            showColumnStripes=False,
+        )
+        tabla.tableStyleInfo = estilo
+        ws.add_table(tabla)
+
+        if not filas_datos:
+            for c in ws[fila_fin]:
+                c.font = estilo_vacio
+
+        return fila_fin + 3
+
+    fila_actual = 1
+    fila_actual = agregar_bloque_tabla(
+        "RESPONSABLE: TÉCNICO",
+        "Tabla_Responsable_Tecnico",
+        filas_tecnico,
+        fila_actual,
+    )
+    fila_actual = agregar_bloque_tabla(
+        "RESPONSABLE: ATG",
+        "Tabla_Responsable_ATG",
+        filas_atg,
+        fila_actual,
+    )
+    agregar_bloque_tabla(
+        "TODAS LAS HERRAMIENTAS",
+        "Tabla_Todas_Reposiciones",
+        filas_todas,
+        fila_actual,
+    )
 
     for col in ws.columns:
-        max_len = max((len(str(c.value or "")) for c in col), default=12)
-        ws.column_dimensions[col[0].column_letter].width = min(max(max_len + 4, 14), 45)
+        max_len = 0
+        for c in col:
+            valor_str = str(c.value or "")
+            if valor_str.startswith("TABLA "):
+                continue
+            if len(valor_str) > max_len:
+                max_len = len(valor_str)
+        letra_col = get_column_letter(col[0].column)
+        ws.column_dimensions[letra_col].width = min(max(max_len + 4, 15), 48)
 
     buf = io.BytesIO()
     wb.save(buf)
