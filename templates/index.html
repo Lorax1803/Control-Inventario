@@ -349,6 +349,7 @@
     padding:10px 12px;
     margin-bottom:16px;
     font-size:.92rem;
+    line-height:1.5;
   }
   .confirmacion-acciones { display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap; }
 
@@ -479,10 +480,8 @@
 </head>
 <body>
 
-<!-- Botón de tema visible en la pantalla de login -->
 <button type="button" id="btn-tema-login" class="btn-tema btn-tema-flotante" aria-label="Cambiar a modo oscuro" title="Cambiar tema">🌙</button>
 
-<!-- ===== Pantalla de Login ===== -->
 <section id="pantalla-login" class="login-pantalla" {% if autenticado %}hidden{% endif %}>
   <div class="login-tarjeta">
     <div class="login-cabecera">
@@ -508,7 +507,6 @@
   </div>
 </section>
 
-<!-- ===== Aplicación Principal ===== -->
 <div id="app-principal" {% if not autenticado %}hidden{% endif %}>
   <header>
     <div class="encabezado-top">
@@ -529,7 +527,6 @@
   </header>
 
   <main>
-    <!-- ===== Revisión ===== -->
     <div id="vista-revision">
       <div class="controles">
         <label>Técnico <select id="tecnico"></select></label>
@@ -551,7 +548,6 @@
       </section>
     </div>
 
-    <!-- ===== Inventario ===== -->
     <div id="vista-inventario" hidden>
       <section class="tarjeta">
         <h2>Técnicos</h2>
@@ -563,7 +559,6 @@
       </section>
     </div>
 
-    <!-- ===== Reposiciones ===== -->
     <div id="vista-reposiciones" hidden>
       <div class="reposiciones-cabecera">
         <div class="reposiciones-cabecera-izq">
@@ -585,7 +580,6 @@
     </div>
   </main>
 
-  <!-- Sobrepestaña: Perfil del técnico seleccionado -->
   <div id="sobrepestana-perfil" class="sobrepestana-fondo" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-nombre-texto">
     <div class="sobrepestana-panel" id="sobrepestana-caja">
       <div class="perfil-barra-top">
@@ -640,6 +634,22 @@
     </div>
   </div>
 
+  <!-- Sobrepestaña: Confirmar cambio de nombre de herramienta -->
+  <div id="sobrepestana-confirmar-nombre" class="sobrepestana-fondo sobrepestana-top" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-nombre">
+    <div class="sobrepestana-panel sobrepestana-confirmacion">
+      <div class="perfil-barra-top">
+        <span id="titulo-confirmar-nombre" class="perfil-etiqueta">Confirmar cambio de nombre</span>
+        <button type="button" id="btn-cerrar-confirmar-nombre" class="btn-sec" style="padding:6px 12px;">Cerrar</button>
+      </div>
+      <p class="confirmacion-texto">¿Confirmas actualizar el nombre de esta herramienta?</p>
+      <div id="detalle-confirmar-nombre" class="confirmacion-detalle"></div>
+      <div class="confirmacion-acciones">
+        <button type="button" id="btn-no-confirmar-nombre" class="btn-sec" style="padding:9px 16px;">No</button>
+        <button type="button" id="btn-si-confirmar-nombre" class="btn-si">Sí, guardar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sobrepestaña: Confirmar reposición -->
   <div id="sobrepestana-reponer" class="sobrepestana-fondo sobrepestana-top" hidden role="dialog" aria-modal="true" aria-labelledby="titulo-confirmar-reponer">
     <div class="sobrepestana-panel sobrepestana-confirmacion">
@@ -674,9 +684,9 @@ let borradorEnlaces = [];
 let editandoListado = false;
 let estadoEditandoPos = null;
 let nombreEditandoPos = null;
+let pendienteNombre = null;
 let pendienteReponer = null;
 
-// ---------- Tema Claro / Oscuro (Luna <-> Sol) ----------
 function obtenerTemaActual() {
   return document.documentElement.getAttribute("data-tema") === "oscuro" ? "oscuro" : "claro";
 }
@@ -705,11 +715,11 @@ $("btn-tema-login").addEventListener("click", alternarTema);
 $("btn-tema-app").addEventListener("click", alternarTema);
 sincronizarBotonesTema();
 
-// ---------- Login / Sesión ----------
 function mostrarLogin() {
   estaAutenticado = false;
   tecnicos = [];
   cerrarSobrepestana();
+  cerrarConfirmarNombre();
   cerrarConfirmarReponer();
   $("app-principal").hidden = true;
   $("btn-tema-login").hidden = false;
@@ -764,7 +774,6 @@ $("btn-cerrar-sesion").addEventListener("click", async () => {
   mostrarLogin();
 });
 
-// ---------- Comunicación con el servidor ----------
 async function api(url, metodo = "GET", datos) {
   const res = await fetch(url, {
     method: metodo,
@@ -793,7 +802,6 @@ async function cambiar(peticion) {
   }
 }
 
-// ---------- Pestañas ----------
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x === b));
   $("vista-revision").hidden = b.dataset.vista !== "revision";
@@ -805,7 +813,6 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
   if (b.dataset.vista === "reposiciones") renderReposiciones();
 }));
 
-// ---------- Revisión ----------
 function grupo(nombre, opciones, clase, valorActual) {
   return '<div class="grupo">' + opciones.map(o => {
     const checked = valorActual === o ? " checked" : "";
@@ -953,7 +960,6 @@ btn.addEventListener("click", async () => {
   }
 });
 
-// ---------- Inventario y Sobrepestaña del Perfil del Técnico ----------
 function badgeEstado(estado) {
   if (!estado) return '<span class="badge Sin-estado">Sin revisar</span>';
   return `<span class="badge ${estado.replace(/ /g, "-")}">${estado}</span>`;
@@ -1014,9 +1020,50 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     if (!$("sobrepestana-reponer").hidden) {
       cerrarConfirmarReponer();
+    } else if (!$("sobrepestana-confirmar-nombre").hidden) {
+      cerrarConfirmarNombre();
     } else if (!$("sobrepestana-perfil").hidden) {
       cerrarSobrepestana();
     }
+  }
+});
+
+// ---------- Confirmación de cambio de nombre ----------
+function abrirConfirmarNombre(tid, pos, nombreAnterior, nuevoNombre) {
+  pendienteNombre = { tid, pos, nombreAnterior, nuevoNombre };
+  $("detalle-confirmar-nombre").innerHTML =
+    `<strong>Nombre anterior:</strong> ${escapeHtml(nombreAnterior)}<br>` +
+    `<strong>Nombre nuevo:</strong> ${escapeHtml(nuevoNombre)}`;
+  $("sobrepestana-confirmar-nombre").hidden = false;
+  $("btn-si-confirmar-nombre").focus();
+}
+
+function cerrarConfirmarNombre() {
+  pendienteNombre = null;
+  $("sobrepestana-confirmar-nombre").hidden = true;
+}
+
+$("btn-cerrar-confirmar-nombre").addEventListener("click", cerrarConfirmarNombre);
+$("btn-no-confirmar-nombre").addEventListener("click", cerrarConfirmarNombre);
+$("sobrepestana-confirmar-nombre").addEventListener("click", e => {
+  if (e.target === $("sobrepestana-confirmar-nombre")) cerrarConfirmarNombre();
+});
+
+$("btn-si-confirmar-nombre").addEventListener("click", async () => {
+  if (!pendienteNombre) return;
+  const { tid, pos, nuevoNombre } = pendienteNombre;
+  const btnSi = $("btn-si-confirmar-nombre");
+  btnSi.disabled = true;
+  try {
+    const ok = await cambiar(api(`/api/tecnicos/${tid}/herramientas/${pos}`, "PUT", {
+      nombre: nuevoNombre
+    }));
+    if (ok) {
+      nombreEditandoPos = null;
+      cerrarConfirmarNombre();
+    }
+  } finally {
+    btnSi.disabled = false;
   }
 });
 
@@ -1229,7 +1276,7 @@ function renderInventario() {
       inpNombre.placeholder = "Nombre de la herramienta";
       inpNombre.setAttribute("aria-label", "Nuevo nombre de la herramienta");
 
-      const guardarNombre = async () => {
+      const solicitarConfirmacionNombre = () => {
         const nuevoNombre = inpNombre.value.trim();
         if (!nuevoNombre) {
           alert("El nombre de la herramienta no puede estar vacío.");
@@ -1241,16 +1288,13 @@ function renderInventario() {
           renderInventario();
           return;
         }
-        const ok = await cambiar(api(`/api/tecnicos/${t.id}/herramientas/${i}`, "PUT", {
-          nombre: nuevoNombre
-        }));
-        if (ok) nombreEditandoPos = null;
+        abrirConfirmarNombre(t.id, i, h.nombre, nuevoNombre);
       };
 
       inpNombre.addEventListener("keydown", e => {
         if (e.key === "Enter") {
           e.preventDefault();
-          guardarNombre();
+          solicitarConfirmacionNombre();
         } else if (e.key === "Escape") {
           e.preventDefault();
           e.stopPropagation();
@@ -1263,7 +1307,7 @@ function renderInventario() {
       btnGuardarNombre.type = "button";
       btnGuardarNombre.style.padding = "6px 12px";
       btnGuardarNombre.textContent = "Guardar";
-      btnGuardarNombre.addEventListener("click", guardarNombre);
+      btnGuardarNombre.addEventListener("click", solicitarConfirmacionNombre);
 
       const btnCancelarNombre = document.createElement("button");
       btnCancelarNombre.type = "button";
@@ -1432,7 +1476,6 @@ $("form-herr").addEventListener("submit", async e => {
   }
 });
 
-// ---------- Reposiciones y Confirmación ----------
 function obtenerReposiciones() {
   const porTecnico = [];
   const porAtg = [];
@@ -1612,7 +1655,6 @@ $("descargar-excel").addEventListener("click", async () => {
   }
 });
 
-// ---------- Carga inicial ----------
 (async function cargar() {
   if (!estaAutenticado) {
     $("btn-tema-login").hidden = false;

@@ -323,6 +323,23 @@ def api_agregar_herramienta(tid):
 
     return jsonify({"error": "Técnico no encontrado."}), 404
 
+@app.put("/api/tecnicos/<tid>/herramientas/<int:pos>")
+@login_requerido_api
+def api_renombrar_herramienta(tid, pos):
+    datos = request.get_json(silent=True) or {}
+    nuevo_nombre = (datos.get("nombre") or "").strip()
+    if not nuevo_nombre:
+        return jsonify({"error": "El nombre de la herramienta es obligatorio."}), 400
+
+    lista = cargar_datos()
+    for t in lista:
+        if t["id"] == tid:
+            if pos < 0 or pos >= len(t["herramientas"]):
+                return jsonify({"error": "Herramienta no encontrada."}), 404
+            t["herramientas"][pos]["nombre"] = nuevo_nombre
+            return jsonify(guardar_datos(lista))
+
+    return jsonify({"error": "Técnico no encontrado."}), 404
 
 @app.delete("/api/tecnicos/<tid>/herramientas/<int:pos>")
 @login_requerido_api
